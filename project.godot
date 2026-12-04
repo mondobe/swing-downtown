@@ -33,7 +33,6 @@ directories/dch_directory={
 "missionControl": "res://characters/other/missionControl.dch"
 }
 directories/dtl_directory={
-"guide to timelines": "res://timelines/guide to timelines.dtl",
 "insideTheBar": "res://timelines/insideTheBar.dtl",
 "intro1": "res://timelines/intro1.dtl",
 "introScene": "res://timelines/introScene.dtl",
@@ -52,6 +51,12 @@ layout/default_style="res://styles/New_File.tres"
 variables={
 "Blue": "[color=#6dbecd]",
 "PlayerName": "Astro",
+"Saves": {
+"Auto": 0,
+"CurrentQSlot": 0,
+"Default": 0,
+"QuickSlotMax": 8
+},
 "Silem": "???",
 "narr": "[i][color=gray]",
 "p": "[pause=0.5!]"
@@ -60,7 +65,7 @@ text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
 text/text_reveal_skip_delay=0.1
 text/advance_delay=0.1
-text/autoadvance_per_character_delay=0.1
+text/autoadvance_per_character_delay=0
 text/autoadvance_ignored_characters_enabled=true
 animations/join_default_length=0.5
 animations/join_default_wait=true
@@ -90,10 +95,18 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
-history/simple_history_enabled=false
+history/simple_history_enabled=true
 history/full_history_enabled=false
 history/full_history_save=false
 text/absolute_autopauses=false
+text/input_action="dialogic_default_action"
+text/autocolor_names=true
+text/autoadvance_fixed_delay=1.0
+text/autoadvance_per_word_delay=0.05
+history/simple_history_save=true
+save/default_slot="autosave"
+save/autosave=true
+save/encryption_password="123"
 
 [display]
 
@@ -110,6 +123,14 @@ enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/rich
 
 [input]
 
+ui_accept={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194309,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194310,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":32,"physical_keycode":0,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
+, Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(180, 24),"global_position":Vector2(194, 97),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
+}
 left={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)
@@ -149,6 +170,11 @@ move_down={
 shoot={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
+]
+}
+ui_skip={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194326,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 

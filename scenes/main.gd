@@ -1,28 +1,30 @@
 extends Node2D
-
+##Main script. Handles calls to Dialogic
+##and to the Audio Manager.
+##Also handles rollback history.
+##It does lots of things.
+class_name MainClass
 var Dinitialized = false
 var nameInitialize = false
 var dialogic: Node
 var history: DialogueStack = DialogueStack.new()
 func _ready() -> void:
 	dialogic = Dialogic.start(ScoreManager.next_timeline_name)
-
+	Dialogic.Text.text_finished.connect(save_dialogue_state)
+	Dialogic.signal_event.connect(on_dialog_signal)
+@warning_ignore("unused_parameter")
 func _input(event: InputEvent) -> void:
-	##saves the current state of Dialogic to a stack of saved states
-	#if(event.is_action_pressed("ui_accept")): # inputs such as space
-		#save_dialogue_state()
-	##returns the last saved Dialogic state, thus a rollback occurs
-	#if(event.is_action_pressed("ui_cancel")):
-		#load_dialogue_state()
+	if Input.is_action_pressed("ui_skip"):
+		Dialogic.Inputs.auto_skip._set_enabled(true)
+	if Input.is_action_just_released("ui_skip"):
+		Dialogic.Inputs.auto_skip._set_enabled(false)
+
+
 	pass
-var saved_state
-var input_count = 0
-func save_dialogue_state():
+@warning_ignore("unused_parameter")
+func save_dialogue_state(info: Dictionary):
 		var temp = Dialogic.get_full_state()
-		input_count += 1
-		if(saved_state == null || saved_state.event_index != temp.event_index):
-			saved_state = temp
-			history.push(saved_state)
+		history.push(temp)
 
 func load_dialogue_state():
 		var temp = history.pop()
@@ -31,3 +33,6 @@ func load_dialogue_state():
 			temp = history.pop()
 			if(temp == null): return
 		Dialogic.load_full_state(temp)
+func on_dialog_signal(arg: String) -> void:
+	if arg == "clear_history":
+		history.clear()

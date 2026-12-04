@@ -11,12 +11,15 @@
 [ext_resource type="PackedScene" uid="uid://cvgf4c6gg0tsy" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_TextInput/text_input_layer.tscn" id="9_huqvx"]
 [ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="10_aodg4"]
 [ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="11_8sjlb"]
+[ext_resource type="PackedScene" uid="uid://ce1k6b1gddwdo" path="res://scenes/preferences screen/ui_options_game_screen.tscn" id="11_s8tse"]
 
 [sub_resource type="Resource" id="Resource_dhsfs"]
 script = ExtResource("2_s8tse")
 scene = ExtResource("1_tmqj8")
 overrides = {
-"global_font": "\"res://styles/fonts/BodyDialogueFont.tres\""
+"global_bg_color": "Color(1, 1, 1, 1)",
+"global_font": "\"res://styles/fonts/BodyDialogueFont.tres\"",
+"global_font_color": "Color(0.93333334, 0.8509804, 0.7294118, 1)"
 }
 
 [sub_resource type="Resource" id="Resource_phpkp"]
@@ -35,10 +38,20 @@ scene = ExtResource("5_x3si7")
 script = ExtResource("2_s8tse")
 scene = ExtResource("6_tmqj8")
 overrides = {
+"action_box_position": "Vector2(145, 175)",
+"action_box_size": "Vector2(815, 34)",
+"actions_color_custom": "Color(1, 1, 1, 1)",
+"actions_color_use_global": "false",
+"actions_is_active": "true",
+"actions_sub_panel": "\"res://styles/ActionsUI.tres\"",
 "box_color_custom": "Color(1, 1, 1, 1)",
 "box_color_use_global": "false",
+"box_margin_bottom": "45.0",
 "box_panel": "\"res://styles/dialogueBoxBody.tres\"",
 "box_size": "Vector2(1000, 200)",
+"buttons_default_color": "Color(1, 0.24194336, 0.1015625, 1)",
+"buttons_font": "\"res://styles/fonts/IBMPlexMono-Regular.ttf\"",
+"buttons_pressed_color": "Color(0.5623131, 0.9817708, 0.086927645, 1)",
 "italics_font": "\"res://styles/fonts/IBMPlexMono-Italic.ttf\"",
 "name_label_box_modulate": "Color(1, 1, 1, 1)",
 "name_label_box_offset": "Vector2(-41, -20)",
@@ -52,6 +65,7 @@ overrides = {
 "next_indicator_enabled": "false",
 "next_indicator_show_on_questions": "false",
 "normal_font": "\"res://styles/fonts/BodyDialogueFont.tres\"",
+"panel_bottom_margin": "26.0",
 "text_custom_color": "Color(0.93333334, 0.8509804, 0.7294118, 1)",
 "text_size": "22.0",
 "text_use_global_color": "false",
@@ -74,11 +88,18 @@ scene = ExtResource("9_huqvx")
 [sub_resource type="Resource" id="Resource_2ukya"]
 script = ExtResource("2_s8tse")
 scene = ExtResource("10_aodg4")
+overrides = {
+"show_open_button": "false"
+}
+
+[sub_resource type="Resource" id="Resource_c48ty"]
+script = ExtResource("2_s8tse")
+scene = ExtResource("11_s8tse")
 
 [resource]
 script = ExtResource("11_8sjlb")
 name = "Dialogue"
-layer_list = Array[String](["10", "11", "12", "13", "14", "15", "16", "17"])
+layer_list = Array[String](["10", "11", "12", "13", "14", "15", "16", "17", "18"])
 layer_info = {
 "": SubResource("Resource_dhsfs"),
 "10": SubResource("Resource_phpkp"),
@@ -88,6 +109,7 @@ layer_info = {
 "14": SubResource("Resource_luyhg"),
 "15": SubResource("Resource_6df1y"),
 "16": SubResource("Resource_qat03"),
-"17": SubResource("Resource_2ukya")
+"17": SubResource("Resource_2ukya"),
+"18": SubResource("Resource_c48ty")
 }
-metadata/_latest_layer = "13"
+metadata/_latest_layer = "18"

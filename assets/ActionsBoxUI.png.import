@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wa1xwymiv77m"
-valid=false
+uid="uid://iofm57hpfmby"
+path="res://.godot/imported/ActionsBoxUI.png-7d6899ebf9e38a647e3a7cf04f29cfb8.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://assets/IMPORTANT DONT DELETE.jpg"
+source_file="res://assets/ActionsBoxUI.png"
+dest_files=["res://.godot/imported/ActionsBoxUI.png-7d6899ebf9e38a647e3a7cf04f29cfb8.ctex"]
 
 [params]
 

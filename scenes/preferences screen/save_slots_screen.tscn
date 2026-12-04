@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b0w81uechcjj0"]
+
+[ext_resource type="PackedScene" uid="uid://dxxeqqwvohy3m" path="res://scenes/preferences screen/selected_screen.tscn" id="1_phqiq"]
+[ext_resource type="Script" uid="uid://cnplb10iop0cu" path="res://scenes/preferences screen/save_slots.gd" id="2_lej30"]
+[ext_resource type="PackedScene" uid="uid://knx2r7o0l0we" path="res://scenes/preferences screen/save_slot.tscn" id="3_4nx76"]
+
+[node name="save_slots" type="Control" unique_id=1482089272 node_paths=PackedStringArray("grid_of_save_slots", "main_panel_container", "background", "_title")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_lej30")
+grid_of_save_slots = NodePath("selected_screen/save_slots_container/MarginContainer/GridContainer")
+main_panel_container = NodePath("selected_screen")
+background = NodePath("selected_screen/background")
+_title = NodePath("selected_screen/Control/Title")
+
+[node name="selected_screen" parent="." unique_id=922932386 instance=ExtResource("1_phqiq")]
+propagate_maximum_size = false
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 822.0
+offset_bottom = 648.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="save_slots_container" type="Control" parent="selected_screen" unique_id=24519771]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="selected_screen/save_slots_container" unique_id=546105173]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 128
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 128
+
+[node name="GridContainer" type="GridContainer" parent="selected_screen/save_slots_container/MarginContainer" unique_id=1133352653]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 75
+theme_override_constants/v_separation = 15
+columns = 3
+
+[node name="slot_1" parent="selected_screen/save_slots_container/MarginContainer/GridContainer" unique_id=325225387 instance=ExtResource("3_4nx76")]
+layout_mode = 2
+
+[node name="slot_2" parent="selected_screen/save_slots_container/MarginContainer/GridContainer" unique_id=1657661627 instance=ExtResource("3_4nx76")]
+layout_mode = 2
+
+[node name="slot_3" parent="selected_screen/save_slots_container/MarginContainer/GridContainer" unique_id=748360143 instance=ExtResource("3_4nx76")]
+layout_mode = 2
+
+[node name="slot_4" parent="selected_screen/save_slots_container/MarginContainer/GridContainer" unique_id=150201964 instance=ExtResource("3_4nx76")]
+layout_mode = 2
+
+[node name="slot_5" parent="selected_screen/save_slots_container/MarginContainer/GridContainer" unique_id=181657895 instance=ExtResource("3_4nx76")]
+layout_mode = 2
+
+[node name="slot_6" parent="selected_screen/save_slots_container/MarginContainer/GridContainer" unique_id=2024193399 instance=ExtResource("3_4nx76")]
+layout_mode = 2
+
+[editable path="selected_screen"]

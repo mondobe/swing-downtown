@@ -115,11 +115,39 @@ enum AnimationsNewText {NONE, WIGGLE}
 @export_range(0.0, 10) var typing_sounds_volume_variance: float = 0.0
 @export var typing_sounds_ignore_characters: String = " .,!?"
 
+@export_group("Actions")
 
+@export_subgroup("Panel")
+@export var actions_is_active: bool = false; 
+@export_file("*.tres") var actions_sub_panel: String = this_folder.path_join("vn_textbox_default_panel.tres")
+@export var panel_bottom_margin: int = 25;
+
+@export_subgroup("Color")
+@export var actions_color_use_global: bool = true
+@export var actions_color_custom: Color = Color.BLACK
+
+@export_subgroup("Size & Position")
+@export var action_box_size: Vector2 = Vector2(550, 110)
+@export var action_box_position: Vector2 = Vector2(100,100)
+
+@export_subgroup("Animation")
+@export var use_main_animation: bool = true; 
+
+@export_subgroup("Buttons")
+@export var button_seperation: int = 33;
+@export_file('*.ttf', '*.tres') var buttons_font: String = ""
+@export var buttons_default_color: Color = Color.WHITE
+@export var buttons_pressed_color: Color = Color.WHITE
+
+
+
+
+var panel: UI_OptionsPanel
 func _apply_export_overrides() -> void:
 	if !is_inside_tree():
 		await ready
-
+	panel = Dialogic.Styles.get_layout_node().find_child("UI_Options_Panel", true, false) \
+	as UI_OptionsPanel
 	## FONT SETTINGS
 	_apply_text_settings()
 
@@ -144,12 +172,43 @@ func _apply_export_overrides() -> void:
 
 	## TYPING SOUNDS
 	_apply_sounds_settings()
+	
+	##ACTIONS SUBPANEL
+	if actions_is_active:
+		_apply_action_settings()
+	
+	##PANEL
 
+##Applies all actions subpanel settings to the scene.
+##Buttons are togglable.
+func _apply_action_settings() -> void:
+	var actions_panel: PanelContainer = %ButtonContainer;
+	if ResourceLoader.exists(actions_sub_panel):
+		actions_panel.add_theme_stylebox_override(&'panel', load(actions_sub_panel) as StyleBox)
+	if actions_color_use_global:
+		actions_panel.self_modulate = get_global_setting(&'bg_color', actions_color_custom)
+	else:
+		actions_panel.self_modulate = actions_color_custom
+	
+	actions_panel.size = action_box_size
+	actions_panel.position = action_box_position
+	var margins: MarginContainer = %MarginContainer
+	margins.add_theme_constant_override("margin_top", panel_bottom_margin * -1.0)
+	var button_grid: HBoxContainer = %ButtonGrid
+	button_grid.add_theme_constant_override("separation",button_seperation)
+	
+	var allActions: Array[Node] = button_grid.get_children()
+	
+	for button:Button in allActions:
 
+		button.add_theme_color_override("font_color",buttons_default_color)
+		button.focus_mode = Control.FOCUS_NONE
+		button.add_theme_color_override("font_color_pressed", buttons_pressed_color)
+	
+	
 ## Applies all text box settings to the scene.
 ## Except the box animations.
 func _apply_box_settings() -> void:
-	print("hello")
 	var dialog_text_panel: PanelContainer = %DialogTextPanel
 	if ResourceLoader.exists(box_panel):
 		dialog_text_panel.add_theme_stylebox_override(&'panel', load(box_panel) as StyleBox)
@@ -281,3 +340,44 @@ func _apply_sounds_settings() -> void:
 	type_sounds.pitch_variance = typing_sounds_pitch_variance
 	type_sounds.volume_variance = typing_sounds_volume_variance
 	type_sounds.ignore_characters = typing_sounds_ignore_characters
+
+
+func _on_quick_save_button_pressed() -> void:
+	var numQuickSaves: int
+	var dir := DirAccess.open("user://dialogic/saves/quick")
+	if dir != null:
+		numQuickSaves = (dir.get_directories().size());
+	else:
+		DirAccess.open("user://dialogic/saves").make_dir("quick");
+		numQuickSaves = 0
+	if(numQuickSaves <= Dialogic.VAR.Saves.QuickSlotMax - 1):
+		Dialogic.Save.save("quick/quicksave" +  str(numQuickSaves));
+		Dialogic.VAR.Saves.CurrentQSlot = numQuickSaves
+	else:
+		var quickSlotPointer: int = Dialogic.VAR.Saves.CurrentQSlot + 1
+		Dialogic.VAR.Saves.CurrentQSlot = quickSlotPointer
+		quickSlotPointer = quickSlotPointer % Dialogic.VAR.Saves.QuickSlotMax
+		Dialogic.Save.save("quick/quicksave" +  str(quickSlotPointer));
+
+
+func _on_quick_load_button_pressed() -> void:
+	var numQuickSaves: int = (DirAccess.open("user://dialogic/saves/quick").get_directories().size());
+	var slot_name = "quick/quicksave" + str(Dialogic.VAR.Saves.CurrentQSlot)
+	var state = Dialogic.Save.load_file(slot_name, "state.txt", null)
+	if state != null:
+		Dialogic.load_full_state(state)
+		Dialogic.Save.loaded.emit({"slot_name": slot_name})
+		print('[Dialogic] Loaded from slot "'+slot_name+'".')
+
+
+func _on_save_button_pressed() -> void:
+	Dialogic.Save.take_thumbnail()
+	panel.open_with_button_pressed("Save")
+
+
+func _on_load_button_pressed() -> void:
+	panel.open_with_button_pressed("Load")
+
+
+func _on_settings_button_pressed() -> void:
+	panel.open_with_button_pressed("Options")

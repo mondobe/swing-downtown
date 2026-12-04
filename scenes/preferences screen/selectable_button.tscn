@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dsqnddmdmlc3q"]
+
+[ext_resource type="Script" uid="uid://dxjo0cxo1ik5b" path="res://scenes/preferences screen/selectable_button.gd" id="1_4pbcj"]
+
+[node name="Button" type="Button" unique_id=622595863]
+theme_override_colors/font_color = Color(0.95596343, 0.9559633, 0.95596343, 1)
+theme_override_colors/font_pressed_color = Color(0.61960787, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9372549, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.98234254, 0.9823423, 0.9823424, 1)
+theme_override_font_sizes/font_size = 42
+toggle_mode = true
+action_mode = 0
+text = "DefaultText"
+script = ExtResource("1_4pbcj")

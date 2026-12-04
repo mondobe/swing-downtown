@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dxxeqqwvohy3m"]
+
+[node name="selected_screen" type="PanelContainer" unique_id=922932386]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="ColorRect" parent="." unique_id=1464887680]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0.49803922)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0, 1, 1, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=1987235636]
+visible = false
+layout_mode = 2
+
+[node name="Control" type="Control" parent="." unique_id=1408443986]
+layout_mode = 2
+
+[node name="Title" type="RichTextLabel" parent="Control" unique_id=17992225]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 42
+text = "Default Title
+"
