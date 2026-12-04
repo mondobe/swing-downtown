@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ciw7fdsjerlyq"]
+
+[ext_resource type="PackedScene" uid="uid://dxxeqqwvohy3m" path="res://scenes/preferences screen/selected_screen.tscn" id="1_8c6mt"]
+[ext_resource type="Script" uid="uid://le3el0dlttr4" path="res://scenes/preferences screen/options_screen.gd" id="2_d6p5t"]
+
+[node name="Options_Container" type="Control" unique_id=455991333 node_paths=PackedStringArray("main_panel_container", "background", "_title")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_d6p5t")
+main_panel_container = NodePath("selected_screen")
+background = NodePath("selected_screen/background")
+_title = NodePath("selected_screen/Control/Title")
+
+[node name="selected_screen" parent="." unique_id=922932386 instance=ExtResource("1_8c6mt")]
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 822.0
+offset_bottom = 648.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="GridContainer" type="ScrollContainer" parent="selected_screen" unique_id=1758775084]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="selected_screen/GridContainer" unique_id=122129424]
+layout_mode = 2
+
+[editable path="selected_screen"]

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://ce1k6b1gddwdo"]
+
+[ext_resource type="Script" uid="uid://bqgkuvfdtw3dl" path="res://scenes/preferences screen/ui_options_game_screen.gd" id="1_572lb"]
+[ext_resource type="PackedScene" uid="uid://dsqnddmdmlc3q" path="res://scenes/preferences screen/selectable_button.tscn" id="2_47yho"]
+[ext_resource type="PackedScene" uid="uid://ciw7fdsjerlyq" path="res://scenes/preferences screen/options_screen.tscn" id="3_we80t"]
+[ext_resource type="PackedScene" uid="uid://b0w81uechcjj0" path="res://scenes/preferences screen/save_slots_screen.tscn" id="4_newbh"]
+
+[node name="UI_Options_Panel" type="Control" unique_id=1284165258]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_572lb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1469927486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49803922)
+metadata/_edit_lock_ = true
+
+[node name="Options" type="Control" parent="." unique_id=1784485991]
+z_index = 1
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="SelectableOptions" type="VBoxContainer" parent="Options" unique_id=600091305]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -50.5
+offset_right = 47.0
+offset_bottom = 50.5
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="Save" parent="Options/SelectableOptions" unique_id=622595863 node_paths=PackedStringArray("scene") instance=ExtResource("2_47yho")]
+layout_mode = 2
+text = "Save"
+scene = NodePath("../../../Screens/Save_Slots_Container")
+title = "Save"
+
+[node name="Load" parent="Options/SelectableOptions" unique_id=650371377 node_paths=PackedStringArray("scene") instance=ExtResource("2_47yho")]
+layout_mode = 2
+text = "Load"
+scene = NodePath("../../../Screens/Save_Slots_Container")
+title = "Load"
+
+[node name="Options" parent="Options/SelectableOptions" unique_id=699616087 node_paths=PackedStringArray("scene") instance=ExtResource("2_47yho")]
+layout_mode = 2
+text = "Options"
+scene = NodePath("../../../Screens/Options_Container")
+title = "Options"
+
+[node name="Return" parent="Options/SelectableOptions" unique_id=506432883 node_paths=PackedStringArray("scene") instance=ExtResource("2_47yho")]
+layout_mode = 2
+text = "Return"
+scene = NodePath("../../../Screens/Options_Container")
+title = "Return"
+
+[node name="Divider" type="Line2D" parent="." unique_id=702503600]
+position = Vector2(0, 273.5)
+points = PackedVector2Array(309, -265.5, 309, 374.5)
+
+[node name="Screens" type="PanelContainer" parent="." unique_id=1679654521]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.286
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.52801514
+
+[node name="Options_Container" parent="Screens" unique_id=455991333 instance=ExtResource("3_we80t")]
+unique_name_in_owner = true
+layout_mode = 2
+color = Color(1, 0, 0, 1)
+
+[node name="Save_Slots_Container" parent="Screens" unique_id=1482089272 instance=ExtResource("4_newbh")]
+unique_name_in_owner = true
+layout_mode = 2
+color = Color(0, 0, 1, 1)
+
+[connection signal="pressed" from="Options/SelectableOptions/Return" to="." method="_on_return_pressed"]

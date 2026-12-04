@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cvgf4c6gg0tsy" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_TextInput/text_input_layer.tscn" id="9_huqvx"]
 [ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="10_aodg4"]
 [ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="11_8sjlb"]
+[ext_resource type="PackedScene" uid="uid://ce1k6b1gddwdo" path="res://scenes/preferences screen/ui_options_game_screen.tscn" id="11_s8tse"]
 
 [sub_resource type="Resource" id="Resource_dhsfs"]
 script = ExtResource("2_s8tse")
@@ -91,10 +92,14 @@ overrides = {
 "show_open_button": "false"
 }
 
+[sub_resource type="Resource" id="Resource_c48ty"]
+script = ExtResource("2_s8tse")
+scene = ExtResource("11_s8tse")
+
 [resource]
 script = ExtResource("11_8sjlb")
 name = "Dialogue"
-layer_list = Array[String](["10", "11", "12", "13", "14", "15", "16", "17"])
+layer_list = Array[String](["10", "11", "12", "13", "14", "15", "16", "17", "18"])
 layer_info = {
 "": SubResource("Resource_dhsfs"),
 "10": SubResource("Resource_phpkp"),
@@ -104,6 +109,7 @@ layer_info = {
 "14": SubResource("Resource_luyhg"),
 "15": SubResource("Resource_6df1y"),
 "16": SubResource("Resource_qat03"),
-"17": SubResource("Resource_2ukya")
+"17": SubResource("Resource_2ukya"),
+"18": SubResource("Resource_c48ty")
 }
-metadata/_latest_layer = "17"
+metadata/_latest_layer = "18"

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://knx2r7o0l0we"]
+
+[ext_resource type="Texture2D" uid="uid://kpqfyas3841l" path="res://icon.svg" id="1_al7if"]
+[ext_resource type="Script" uid="uid://dxjo0cxo1ik5b" path="res://scenes/preferences screen/selectable_button.gd" id="2_yo4mh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_al7if"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3635943, 0.00022549256, 0.41430482, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Save Slot" type="Button" unique_id=325225387]
+focus_mode = 0
+theme_override_constants/outline_size = 3
+theme_override_constants/h_separation = 4
+theme_override_constants/icon_max_width = 200
+theme_override_icons/icon = ExtResource("1_al7if")
+theme_override_styles/hover = SubResource("StyleBoxFlat_al7if")
+text = "Empty Slot"
+icon = ExtResource("1_al7if")
+icon_alignment = 1
+vertical_icon_alignment = 0
+script = ExtResource("2_yo4mh")
+metadata/save_data = null

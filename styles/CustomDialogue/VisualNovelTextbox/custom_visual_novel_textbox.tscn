@@ -207,6 +207,8 @@ _data = {
 [sub_resource type="GDScript" id="GDScript_kmurq"]
 script/source = "extends Button
 
+func _ready() -> void:
+	Dialogic.History.close_requested.connect(rest)
 
 # Called when the node enters the scene tree for the first time.
 func _pressed() -> void:
@@ -214,6 +216,8 @@ func _pressed() -> void:
 		Dialogic.History.open_history()
 	else:
 		Dialogic.History.close_history()
+func rest() -> void:
+	button_pressed = false
 "
 
 [node name="VN_TextboxLayer" type="Control" unique_id=939797878]
@@ -474,7 +478,6 @@ text = "Load"
 [node name="HistoryButton" type="Button" parent="Anchor/AnimationParent/Sizer/DialogTextPanel/ActionsPanel/ButtonContainer/MarginContainer/ButtonGrid" unique_id=860635691]
 layout_mode = 2
 size_flags_horizontal = 4
-toggle_mode = true
 text = "History"
 script = SubResource("GDScript_kmurq")
 
@@ -492,3 +495,6 @@ script = ExtResource("11_t7cox")
 
 [connection signal="pressed" from="Anchor/AnimationParent/Sizer/DialogTextPanel/ActionsPanel/ButtonContainer/MarginContainer/ButtonGrid/QuickSaveButton" to="." method="_on_quick_save_button_pressed"]
 [connection signal="pressed" from="Anchor/AnimationParent/Sizer/DialogTextPanel/ActionsPanel/ButtonContainer/MarginContainer/ButtonGrid/QuickLoadButton" to="." method="_on_quick_load_button_pressed"]
+[connection signal="pressed" from="Anchor/AnimationParent/Sizer/DialogTextPanel/ActionsPanel/ButtonContainer/MarginContainer/ButtonGrid/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="Anchor/AnimationParent/Sizer/DialogTextPanel/ActionsPanel/ButtonContainer/MarginContainer/ButtonGrid/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="Anchor/AnimationParent/Sizer/DialogTextPanel/ActionsPanel/ButtonContainer/MarginContainer/ButtonGrid/SettingsButton" to="." method="_on_settings_button_pressed"]

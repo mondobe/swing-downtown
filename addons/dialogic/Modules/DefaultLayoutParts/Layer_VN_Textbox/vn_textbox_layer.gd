@@ -142,11 +142,12 @@ enum AnimationsNewText {NONE, WIGGLE}
 
 
 
-
+var panel: UI_OptionsPanel
 func _apply_export_overrides() -> void:
 	if !is_inside_tree():
 		await ready
-
+	panel = Dialogic.Styles.get_layout_node().find_child("UI_Options_Panel", true, false) \
+	as UI_OptionsPanel
 	## FONT SETTINGS
 	_apply_text_settings()
 
@@ -175,6 +176,8 @@ func _apply_export_overrides() -> void:
 	##ACTIONS SUBPANEL
 	if actions_is_active:
 		_apply_action_settings()
+	
+	##PANEL
 
 ##Applies all actions subpanel settings to the scene.
 ##Buttons are togglable.
@@ -365,3 +368,16 @@ func _on_quick_load_button_pressed() -> void:
 		Dialogic.load_full_state(state)
 		Dialogic.Save.loaded.emit({"slot_name": slot_name})
 		print('[Dialogic] Loaded from slot "'+slot_name+'".')
+
+
+func _on_save_button_pressed() -> void:
+	Dialogic.Save.take_thumbnail()
+	panel.open_with_button_pressed("Save")
+
+
+func _on_load_button_pressed() -> void:
+	panel.open_with_button_pressed("Load")
+
+
+func _on_settings_button_pressed() -> void:
+	panel.open_with_button_pressed("Options")
